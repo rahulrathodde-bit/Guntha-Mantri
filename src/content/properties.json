@@ -1,0 +1,284 @@
+[
+  {
+    "id": "GM-DEMO-001",
+    "slug": "land-for-sale-in-pen-demo-residential-parcel",
+    "title": "Residential Land Parcel near Pen Town",
+    "isDemo": true,
+    "featured": true,
+    "status": "available",
+    "location": "pen",
+    "locality": "Pen taluka, Raigad",
+    "categories": ["residential-plots", "na-plots", "investment-land"],
+    "landUse": "residential",
+    "totalArea": { "value": 20, "unit": "guntha" },
+    "availableArea": { "value": 12, "unit": "guntha" },
+    "price": { "onRequest": false, "total": 7200000, "perGuntha": 600000, "perSqft": 551, "note": "Illustrative figure for demonstration only." },
+    "summary": "Demonstration record showing how a residential NA parcel near Pen would be presented, with full area, price-per-guntha and document status fields.",
+    "description": [
+      "This is a demonstration listing. It shows how Guntha Mantri presents a residential land parcel: the headline facts first, then access, infrastructure, classification and the status of every key document.",
+      "Replace this record with a verified parcel in content/properties.json. Keep the description factual: road frontage, terrain, boundary marking, water and electricity availability, and anything a buyer would see on a site visit."
+    ],
+    "images": [
+      { "src": "/img/photos/development-plots-aerial.jpg", "alt": "Drone view of a plotted development beside farmland (representative photo, not this parcel)", "isRepresentative": true },
+      { "src": "/img/photos/konkan-village-hills.jpg", "alt": "Konkan village between wooded hills (representative photo, not this parcel)", "isRepresentative": true }
+    ],
+    "accessRoad": "Demo: approx. 30 ft village road connecting to the Mumbai–Goa highway (NH-66). Confirm width and ownership of access on site.",
+    "nearbyInfrastructure": ["Mumbai–Goa highway (NH-66)", "Pen railway station (Panvel–Roha line)", "KSC New Town planning region (verify parcel inclusion)"],
+    "landUseClassification": "Demo: Non-agricultural (residential) – to be confirmed from NA order / 7/12 extract",
+    "planningAuthority": "Demo: To be confirmed (Collector Raigad / MMRDA as NTDA for KSC villages)",
+    "surveyNumbers": "Disclosed to serious buyers after verification",
+    "ownershipDisclosure": "Demo: Seller and Guntha Mantri's role in the transaction are stated here for every real listing.",
+    "approvals": "None claimed. Approval details are shown only when documented.",
+    "documentation": [
+      { "name": "7/12 extract (Satbara)", "status": "available-on-request" },
+      { "name": "Mutation entries (Ferfar)", "status": "available-on-request" },
+      { "name": "NA order", "status": "pending" },
+      { "name": "30-year title search report", "status": "pending" },
+      { "name": "Measurement / demarcation map", "status": "pending" }
+    ],
+    "coordinates": { "lat": 18.7379, "lng": 73.096, "approximate": true },
+    "listedAt": "2026-12-01"
+  },
+  {
+    "id": "GM-DEMO-002",
+    "slug": "commercial-land-near-navi-mumbai-airport-demo",
+    "title": "Commercial Frontage Land in the Airport Influence Region",
+    "isDemo": true,
+    "featured": true,
+    "status": "limited",
+    "location": "nmia",
+    "locality": "Panvel taluka, near NMIA",
+    "categories": ["commercial-land", "investment-land"],
+    "landUse": "commercial",
+    "totalArea": { "value": 1.5, "unit": "acre" },
+    "availableArea": { "value": 1, "unit": "acre" },
+    "price": { "onRequest": true, "note": "Price shared after site visit and document review." },
+    "summary": "Demonstration record for a commercial parcel with road frontage in the Navi Mumbai International Airport influence region.",
+    "description": [
+      "Demonstration listing. Commercial land near a new airport is valued mainly on frontage, access width, permissible use under the applicable development plan and the time needed for approvals.",
+      "For a real listing, this section would describe frontage length, the road it faces, existing structures, and the exact zoning shown in the development plan."
+    ],
+    "images": [
+      { "src": "/img/photos/navi-mumbai-airport-view.jpg", "alt": "Navi Mumbai skyline with the airport in the distance (representative photo, not this parcel)", "isRepresentative": true },
+      { "src": "/img/photos/navi-mumbai-nerul.jpg", "alt": "Navi Mumbai residential towers (representative photo, not this parcel)", "isRepresentative": true }
+    ],
+    "accessRoad": "Demo: frontage on a district road. Width and road-widening lines to be verified with the planning authority.",
+    "nearbyInfrastructure": ["Navi Mumbai International Airport", "Panvel railway junction", "Mumbai–Pune Expressway (Kalamboli end)"],
+    "landUseClassification": "Demo: To be confirmed from the applicable development plan",
+    "planningAuthority": "Demo: CIDCO (NAINA) or Panvel Municipal Corporation – depends on village",
+    "ownershipDisclosure": "Demo: ownership and mandate details appear here for real listings.",
+    "approvals": "None claimed.",
+    "documentation": [
+      { "name": "7/12 extract (Satbara)", "status": "available-on-request" },
+      { "name": "Zone certificate / DP remarks", "status": "pending" },
+      { "name": "Title search report", "status": "pending" }
+    ],
+    "coordinates": { "lat": 18.99, "lng": 73.1, "approximate": true },
+    "listedAt": "2026-11-26"
+  },
+  {
+    "id": "GM-DEMO-003",
+    "slug": "large-land-parcel-in-uran-demo",
+    "title": "Large Land Parcel for Logistics or Township Use, Uran",
+    "isDemo": true,
+    "featured": true,
+    "status": "available",
+    "location": "uran",
+    "locality": "Uran taluka, Raigad",
+    "categories": ["large-land-parcels", "industrial-land", "investment-land"],
+    "landUse": "mixed",
+    "totalArea": { "value": 12, "unit": "acre" },
+    "availableArea": { "value": 12, "unit": "acre" },
+    "price": { "onRequest": true, "note": "Large parcels are priced on enquiry after buyer qualification." },
+    "summary": "Demonstration record for a contiguous large parcel suited to developers, logistics operators or long-term holders.",
+    "description": [
+      "Demonstration listing. Large parcels in Uran draw interest because of the port and logistics economy around JNPA and new road and rail links.",
+      "A real listing here would state whether the parcel is contiguous, how many owners or 7/12 records it spans, and whether any part falls within notified acquisition, coastal regulation or forest boundaries."
+    ],
+    "images": [
+      { "src": "/img/photos/farmland-aerial.jpg", "alt": "Drone view of farm plots and village roads (representative photo, not this parcel)", "isRepresentative": true }
+    ],
+    "accessRoad": "Demo: approach via a state highway spur. Access rights to be verified.",
+    "nearbyInfrastructure": ["Jawaharlal Nehru Port (JNPA)", "Uran railway station (Kharkopar–Uran line)", "Atal Setu via Chirle interchange"],
+    "landUseClassification": "Demo: Agricultural – change of use would require permissions",
+    "planningAuthority": "Demo: To be confirmed (MMRDA as NTDA if within KSC New Town villages)",
+    "ownershipDisclosure": "Demo: number of owners and mandate status disclosed for real listings.",
+    "approvals": "None claimed.",
+    "documentation": [
+      { "name": "7/12 extracts for all survey numbers", "status": "available-on-request" },
+      { "name": "CRZ / forest applicability check", "status": "pending" },
+      { "name": "Title search report", "status": "pending" }
+    ],
+    "coordinates": { "lat": 18.88, "lng": 72.95, "approximate": true },
+    "listedAt": "2026-11-18"
+  },
+  {
+    "id": "GM-DEMO-004",
+    "slug": "agricultural-land-in-chirner-demo",
+    "title": "Agricultural Land with Hill Views, Chirner",
+    "isDemo": true,
+    "status": "available",
+    "location": "chirner",
+    "locality": "Chirner, Uran taluka",
+    "categories": ["agricultural-land", "investment-land"],
+    "landUse": "agricultural",
+    "totalArea": { "value": 2, "unit": "acre" },
+    "availableArea": { "value": 2, "unit": "acre" },
+    "price": { "onRequest": false, "total": 16000000, "perGuntha": 200000, "note": "Illustrative figure for demonstration only." },
+    "summary": "Demonstration record for agricultural land. Buyer eligibility rules for agricultural land in Maharashtra apply.",
+    "description": [
+      "Demonstration listing. Agricultural land is shown with its classification stated plainly. It cannot be used for residential or commercial building without the required permissions.",
+      "Buyers should check whether they are eligible to purchase agricultural land in Maharashtra before committing. See our guide on NA versus agricultural land."
+    ],
+    "images": [
+      { "src": "/img/photos/paddy-field.jpg", "alt": "Green paddy field under monsoon clouds (representative photo, not this parcel)", "isRepresentative": true }
+    ],
+    "accessRoad": "Demo: approx. 15 ft cart track to village road – to be verified.",
+    "nearbyInfrastructure": ["Chirner village", "Uran–Panvel road", "KSC New Town planning region (verify parcel inclusion)"],
+    "landUseClassification": "Demo: Agricultural (7/12)",
+    "planningAuthority": "Demo: To be confirmed",
+    "ownershipDisclosure": "Demo: owner and mandate disclosed for real listings.",
+    "approvals": "None. Agricultural land; no NA or building permission claimed.",
+    "documentation": [
+      { "name": "7/12 extract (Satbara)", "status": "available-on-request" },
+      { "name": "Mutation entries (Ferfar)", "status": "available-on-request" },
+      { "name": "Title search report", "status": "pending" }
+    ],
+    "coordinates": { "lat": 18.86, "lng": 73.03, "approximate": true },
+    "listedAt": "2026-11-10"
+  },
+  {
+    "id": "GM-DEMO-005",
+    "slug": "na-plot-in-panvel-demo",
+    "title": "NA Bungalow Plot, Panvel Outskirts",
+    "isDemo": true,
+    "featured": true,
+    "status": "under-offer",
+    "location": "panvel",
+    "locality": "Panvel taluka",
+    "categories": ["na-plots", "residential-plots"],
+    "landUse": "residential",
+    "totalArea": { "value": 5, "unit": "guntha" },
+    "availableArea": { "value": 5, "unit": "guntha" },
+    "price": { "onRequest": false, "total": 4500000, "perGuntha": 900000, "perSqft": 826, "note": "Illustrative figure for demonstration only." },
+    "summary": "Demonstration record for a single NA residential plot, the format most individual buyers look for.",
+    "description": [
+      "Demonstration listing showing an 'under offer' status. Real listings that are under offer stay visible so buyers can see what has moved, and the enquiry button changes to 'Ask for similar land'.",
+      "For an NA plot, the listing would carry the NA order number and date, the layout approval (if part of a layout) and the plot's boundaries."
+    ],
+    "images": [
+      { "src": "/img/photos/development-plots-aerial.jpg", "alt": "Drone view of a plotted development beside farmland (representative photo, not this parcel)", "isRepresentative": true },
+      { "src": "/img/photos/navi-mumbai-nerul.jpg", "alt": "Navi Mumbai residential towers (representative photo, not this parcel)", "isRepresentative": true }
+    ],
+    "accessRoad": "Demo: internal layout road, approx. 9 m – to be verified against the approved layout.",
+    "nearbyInfrastructure": ["Panvel railway junction", "Mumbai–Pune Expressway", "Navi Mumbai International Airport"],
+    "landUseClassification": "Demo: NA residential – to be confirmed from NA order",
+    "planningAuthority": "Demo: To be confirmed",
+    "ownershipDisclosure": "Demo",
+    "approvals": "Demo: layout approval details would appear here only if documented.",
+    "documentation": [
+      { "name": "NA order", "status": "available-on-request" },
+      { "name": "Approved layout plan", "status": "pending" },
+      { "name": "7/12 extract (Satbara)", "status": "available-on-request" }
+    ],
+    "coordinates": { "lat": 18.98, "lng": 73.13, "approximate": true },
+    "listedAt": "2026-11-02"
+  },
+  {
+    "id": "GM-DEMO-006",
+    "slug": "land-in-naina-region-demo",
+    "title": "Land Holding in the NAINA Planning Region",
+    "isDemo": true,
+    "status": "available",
+    "location": "naina",
+    "locality": "NAINA area, Panvel taluka",
+    "categories": ["investment-land", "large-land-parcels"],
+    "landUse": "other",
+    "totalArea": { "value": 3, "unit": "acre" },
+    "availableArea": { "value": 3, "unit": "acre" },
+    "price": { "onRequest": true },
+    "summary": "Demonstration record for a holding inside NAINA, where the town planning scheme determines final plot and use.",
+    "description": [
+      "Demonstration listing. In NAINA, CIDCO prepares town planning schemes (TPS). A landowner may receive a reconstituted final plot rather than the original land, so the buyer should check the TPS status for the specific survey number.",
+      "A real listing would state the scheme number, its stage, and the expected final plot area where published."
+    ],
+    "images": [
+      { "src": "/img/photos/farmland-aerial.jpg", "alt": "Drone view of farm plots and village roads (representative photo, not this parcel)", "isRepresentative": true }
+    ],
+    "accessRoad": "Demo: to be verified.",
+    "nearbyInfrastructure": ["Navi Mumbai International Airport", "Panvel", "Mumbai–Pune Expressway"],
+    "landUseClassification": "Demo: as per NAINA development plan / TPS – to be verified",
+    "planningAuthority": "CIDCO (Special Planning Authority for NAINA)",
+    "ownershipDisclosure": "Demo",
+    "approvals": "None claimed.",
+    "documentation": [
+      { "name": "7/12 extract (Satbara)", "status": "available-on-request" },
+      { "name": "TPS status for survey number", "status": "pending" }
+    ],
+    "coordinates": { "lat": 18.96, "lng": 73.15, "approximate": true },
+    "listedAt": "2026-10-28"
+  },
+  {
+    "id": "GM-DEMO-007",
+    "slug": "land-near-dronagiri-node-demo",
+    "title": "Land near Dronagiri Node",
+    "isDemo": true,
+    "status": "coming-soon",
+    "location": "dronagiri",
+    "locality": "Near Dronagiri, Uran taluka",
+    "categories": ["commercial-land", "investment-land"],
+    "landUse": "commercial",
+    "totalArea": { "value": 30, "unit": "guntha" },
+    "price": { "onRequest": true },
+    "summary": "Demonstration record using the 'coming soon' status for land still being documented.",
+    "description": [
+      "Demonstration listing. 'Coming soon' is used when a parcel is being verified and is not yet open for offers. Buyers can register interest.",
+      "Note that plots inside CIDCO's Dronagiri node are generally leasehold and carry CIDCO transfer conditions. Land just outside the node follows the revenue record."
+    ],
+    "images": [
+      { "src": "/img/photos/port-cranes.jpg", "alt": "Container cranes at a port terminal (representative photo, not this parcel)", "isRepresentative": true }
+    ],
+    "accessRoad": "Demo: to be verified.",
+    "nearbyInfrastructure": ["JNPA port", "Dronagiri railway station", "Atal Setu via Chirle"],
+    "landUseClassification": "Demo: to be verified",
+    "planningAuthority": "Demo: CIDCO (if within node) – to be verified",
+    "ownershipDisclosure": "Demo",
+    "approvals": "None claimed.",
+    "documentation": [
+      { "name": "Ownership / lease documents", "status": "pending" }
+    ],
+    "coordinates": { "lat": 18.86, "lng": 72.96, "approximate": true },
+    "listedAt": "2026-12-08"
+  },
+  {
+    "id": "GM-DEMO-008",
+    "slug": "land-near-chirle-atal-setu-demo",
+    "title": "Land near the Atal Setu Interchange, Chirle",
+    "isDemo": true,
+    "status": "sold",
+    "location": "chirle",
+    "locality": "Chirle, Uran taluka",
+    "categories": ["investment-land", "commercial-land"],
+    "landUse": "commercial",
+    "totalArea": { "value": 10, "unit": "guntha" },
+    "availableArea": { "value": 0, "unit": "guntha" },
+    "price": { "onRequest": true },
+    "summary": "Demonstration record using the 'sold' status. Sold listings remain visible for transparency.",
+    "description": [
+      "Demonstration listing showing how sold parcels are displayed. Keeping sold records visible shows the type of land that has moved, without publishing the sale price unless the parties agree.",
+      "Chirle sits at the Navi Mumbai end of Atal Setu, which is why land interest here rose after the bridge opened in January 2024."
+    ],
+    "images": [
+      { "src": "/img/photos/atal-setu.jpg", "alt": "Aerial view of Atal Setu crossing Mumbai harbour (representative photo, not this parcel)", "isRepresentative": true }
+    ],
+    "accessRoad": "Demo",
+    "nearbyInfrastructure": ["Atal Setu (Chirle end)", "JNPA road network", "Ulwe node"],
+    "landUseClassification": "Demo",
+    "planningAuthority": "Demo",
+    "ownershipDisclosure": "Demo",
+    "approvals": "None claimed.",
+    "documentation": [],
+    "coordinates": { "lat": 18.91, "lng": 73.0, "approximate": true },
+    "listedAt": "2026-09-30"
+  }
+]
