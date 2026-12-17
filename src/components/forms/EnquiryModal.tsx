@@ -15,6 +15,7 @@ const headings: Partial<Record<FormType, [string, string]>> = {
   callback: ["Request a callback", "Share your number and an advisor will call you back during business hours."],
   brochure: ["Download the brochure", "Tell us where to reach you and we will share the brochure and current opportunities."],
   property: ["Enquire about this land", "Ask for documents, price details or a site visit for this listing."],
+  welcome: ["Looking for land?", "Share your details and requirement, and a Guntha Mantri advisor will get in touch with suitable options."],
 };
 
 /** One accessible dialog for every lead CTA on the site (native <dialog>, focus-trapped by the browser). */

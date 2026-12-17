@@ -37,6 +37,7 @@ const titles: Record<FormType, string> = {
   property: "Enquire about this land",
   contact: "Send enquiry",
   location: "Get matching land",
+  welcome: "Submit",
 };
 
 export function EnquiryForm({
@@ -69,7 +70,8 @@ export function EnquiryForm({
   const errDark = "mt-1.5 text-xs font-medium text-[#ff9d8f]";
 
   const showDate = formType === "site-visit";
-  const showDetails = !compact && formType !== "callback";
+  const showDetails = !compact && formType !== "callback" && formType !== "welcome";
+  const isWelcome = formType === "welcome";
 
   function validate(fd: FormData): Errors {
     const e: Errors = {};
@@ -79,6 +81,7 @@ export function EnquiryForm({
     if (!INDIAN_MOBILE.test(mob)) e.mobile = "Enter a valid 10-digit Indian mobile number";
     const email = String(fd.get("email") || "").trim();
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) e.email = "Enter a valid email address";
+    if (isWelcome && String(fd.get("message") || "").trim().length < 3) e.message = "Please tell us your requirement";
     if (!fd.get("consent")) e.consent = "Please agree to be contacted about your enquiry";
     if (showDate) {
       const d = String(fd.get("preferredDate") || "");
@@ -271,8 +274,9 @@ export function EnquiryForm({
       )}
       {!compact && (
         <div className="sm:col-span-2">
-          <label htmlFor={`${id}-msg`} className={label}>Message</label>
-          <textarea id={`${id}-msg`} name="message" rows={3} maxLength={1500} className={`${field} resize-y`} placeholder="Tell us what you are looking for" />
+          <label htmlFor={`${id}-msg`} className={label}>{isWelcome ? "Your requirement *" : "Message"}</label>
+          <textarea id={`${id}-msg`} name="message" rows={3} maxLength={1500} className={`${field} resize-y`} placeholder={isWelcome ? "E.g. 10 guntha NA plot near Panvel for a bungalow" : "Tell us what you are looking for"} {...(isWelcome ? aria("message") : {})} />
+          {isWelcome && e("message")}
         </div>
       )}
       {/* Honeypot: hidden from people, tempting for bots */}

@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { EnquiryModal } from "@/components/forms/EnquiryModal";
+import { WelcomePopup } from "@/components/forms/WelcomePopup";
 import { Analytics } from "@/components/layout/Analytics";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <FloatingActions />
         <EnquiryModal />
+        <WelcomePopup />
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
         <Analytics />

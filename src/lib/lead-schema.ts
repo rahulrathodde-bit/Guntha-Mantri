@@ -3,7 +3,7 @@ import { z } from "zod";
 export const INDIAN_MOBILE = /^(?:\+?91|0)?[6-9]\d{9}$/;
 export const normaliseMobile = (v: string) => v.replace(/[\s\-().]/g, "");
 
-export const formTypes = ["enquiry", "site-visit", "callback", "brochure", "property", "contact", "location"] as const;
+export const formTypes = ["enquiry", "site-visit", "callback", "brochure", "property", "contact", "location", "welcome"] as const;
 export type FormType = (typeof formTypes)[number];
 
 export const leadSchema = z.object({
