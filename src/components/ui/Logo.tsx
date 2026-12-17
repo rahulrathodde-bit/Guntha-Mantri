@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export function Mark({ className = "h-9 w-9" }: { className?: string }) {
@@ -12,16 +13,17 @@ export function Mark({ className = "h-9 w-9" }: { className?: string }) {
   );
 }
 
-export function Logo({ tone = "light", className = "" }: { tone?: "light" | "dark"; className?: string }) {
-  const text = tone === "light" ? "text-warm" : "text-navy";
-  const sub = tone === "light" ? "text-gold" : "text-gold-700";
+export function Logo({ className = "", size = "header" }: { tone?: "light" | "dark"; className?: string; size?: "header" | "footer" }) {
   return (
-    <Link href="/" className={`group inline-flex items-center gap-3 ${className}`} aria-label="Guntha Mantri – home">
-      <Mark className="h-9 w-9 shrink-0 text-gold transition-transform duration-700 ease-[var(--ease-lux)] group-hover:rotate-90" />
-      <span className="flex flex-col whitespace-nowrap leading-none">
-        <span className={`font-display text-[1.2rem] font-semibold tracking-[0.14em] sm:text-[1.3rem] ${text}`}>GUNTHA MANTRI</span>
-        <span className={`mt-1.5 text-[8.5px] font-semibold tracking-[0.32em] ${sub}`}>LAND · INVESTMENT · ADVISORY</span>
-      </span>
+    <Link href="/" className={`inline-flex items-center ${className}`} aria-label="Guntha Mantri – home">
+      <Image
+        src="/brand/gm-logo-gold-web.png"
+        alt="गुंठामंत्री – Guntha Mantri"
+        width={700}
+        height={376}
+        priority={size === "header"}
+        className={size === "header" ? "h-14 w-auto sm:h-16" : "h-24 w-auto"}
+      />
     </Link>
   );
 }

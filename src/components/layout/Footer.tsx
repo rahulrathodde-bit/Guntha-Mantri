@@ -30,7 +30,7 @@ export function Footer() {
     <footer className="grain relative bg-navy pb-24 text-white/70 md:pb-0">
       <div className="container-lux grid gap-12 py-20 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Logo />
+          <Logo size="footer" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed">
             Guntha Mantri offers {roleCopy[site.role].short} across Mumbai 3.0 (KSC New Town region) and Navi Mumbai, with every
             opportunity presented alongside its documents.
