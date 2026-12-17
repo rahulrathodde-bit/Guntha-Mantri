@@ -77,6 +77,7 @@ export const roleCopy: Record<BusinessRole, { short: string; long: string }> = {
 
 /** Desktop header shows `primary` items; the mobile menu shows all. */
 export const nav = [
+  { label: "About", href: "/about" },
   { label: "Land Opportunities", href: "/properties" },
   { label: "Mumbai 3.0", href: "/mumbai-3-0" },
   { label: "Navi Mumbai", href: "/navi-mumbai" },
@@ -84,7 +85,6 @@ export const nav = [
   { label: "Categories", href: "/land-categories", mobileOnly: true },
   { label: "Buyer's Guide", href: "/buyers-guide" },
   { label: "Insights", href: "/blog" },
-  { label: "About", href: "/about" },
 ] as { label: string; href: string; mobileOnly?: boolean }[];
 
 export const tel = () => (site.contact.phone ? `tel:${site.contact.phone.replace(/[^\d+]/g, "")}` : "");
