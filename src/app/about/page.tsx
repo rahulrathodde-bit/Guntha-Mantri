@@ -34,6 +34,39 @@ export default function AboutPage() {
     <>
       <PageHero crumbs={[{ name: "About", path: "/about" }]} eyebrow="About Guntha Mantri" title="Land advice built on records, not rhetoric." lede="Guntha Mantri helps people find and evaluate land in the region shaped by Navi Mumbai's new airport, Atal Setu and the planned KSC New Town." image="/img/photos/konkan-village-hills.jpg" />
 
+      <section className="bg-soft/60 py-20 sm:py-28">
+        <div className="container-lux">
+          <SectionHeading eyebrow="Leadership" title="Meet our founder" />
+          {leaders.length ? (
+            <div className="mt-12 space-y-16">
+              {leaders.map((l) => (
+                <article key={l.name} className="grid items-center gap-10 bg-white shadow-[var(--shadow-card)] lg:grid-cols-12">
+                  {l.photo && (
+                    <div className="relative aspect-[4/5] lg:col-span-5">
+                      <Image src={l.photo} alt={`Portrait of ${l.name}, ${l.role}`} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover object-top" />
+                    </div>
+                  )}
+                  <div className="p-8 sm:p-12 lg:col-span-7 lg:pl-4">
+                    <p className="eyebrow">{l.role}</p>
+                    <h3 className="mt-4 font-display text-4xl leading-tight text-navy sm:text-5xl">{l.name}</h3>
+                    <p className="mt-6 text-lg leading-relaxed text-muted">{l.bio}</p>
+                    <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-soft pt-8">
+                      <div><dt className="label">Experience</dt><dd className="mt-1 font-display text-3xl text-gold-700">15 years</dd></div>
+                      <div><dt className="label">Based in</dt><dd className="mt-1 font-display text-3xl text-gold-700">Mumbai</dd></div>
+                    </dl>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-8 max-w-2xl border-l-2 border-gold pl-5 text-muted">Leadership profiles, company history and experience will be published here once each detail has been confirmed.</p>
+          )}
+          {milestones.length > 0 && (
+            <ol className="mt-14 border-l border-gold/60 pl-8">{milestones.map((m) => <li key={m.year} className="mb-6"><p className="font-display text-2xl text-gold-700">{m.year}</p><p className="text-muted">{m.text}</p></li>)}</ol>
+          )}
+        </div>
+      </section>
+
       <section className="py-20 sm:py-28">
         <div className="container-lux grid gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-5"><SectionHeading eyebrow="Who we are" title="A land-focused team for a region in transition." /></Reveal>
@@ -106,39 +139,6 @@ export default function AboutPage() {
             ))}
           </ul>
           <p className="mx-auto mt-10 max-w-2xl text-center text-sm text-muted">We do not promise guaranteed returns or appreciation, and we do not describe land as &ldquo;approved&rdquo; or &ldquo;legal&rdquo; without the specific document that shows it.</p>
-        </div>
-      </section>
-
-      <section className="bg-soft/60 py-20 sm:py-28">
-        <div className="container-lux">
-          <SectionHeading eyebrow="Leadership" title="Meet our founder" />
-          {leaders.length ? (
-            <div className="mt-12 space-y-16">
-              {leaders.map((l) => (
-                <article key={l.name} className="grid items-center gap-10 bg-white shadow-[var(--shadow-card)] lg:grid-cols-12">
-                  {l.photo && (
-                    <div className="relative aspect-[4/5] lg:col-span-5">
-                      <Image src={l.photo} alt={`Portrait of ${l.name}, ${l.role}`} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover object-top" />
-                    </div>
-                  )}
-                  <div className="p-8 sm:p-12 lg:col-span-7 lg:pl-4">
-                    <p className="eyebrow">{l.role}</p>
-                    <h3 className="mt-4 font-display text-4xl leading-tight text-navy sm:text-5xl">{l.name}</h3>
-                    <p className="mt-6 text-lg leading-relaxed text-muted">{l.bio}</p>
-                    <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-soft pt-8">
-                      <div><dt className="label">Experience</dt><dd className="mt-1 font-display text-3xl text-gold-700">15 years</dd></div>
-                      <div><dt className="label">Based in</dt><dd className="mt-1 font-display text-3xl text-gold-700">Mumbai</dd></div>
-                    </dl>
-                  </div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <p className="mt-8 max-w-2xl border-l-2 border-gold pl-5 text-muted">Leadership profiles, company history and experience will be published here once each detail has been confirmed.</p>
-          )}
-          {milestones.length > 0 && (
-            <ol className="mt-14 border-l border-gold/60 pl-8">{milestones.map((m) => <li key={m.year} className="mb-6"><p className="font-display text-2xl text-gold-700">{m.year}</p><p className="text-muted">{m.text}</p></li>)}</ol>
-          )}
         </div>
       </section>
 
