@@ -13,7 +13,7 @@ import { site } from "@/content/site";
 export const metadata = buildMetadata({
   title: "Land for Sale in Mumbai 3.0 & Navi Mumbai | Explore Opportunities | Guntha Mantri",
   description:
-    "Search land in Panvel, Uran, Pen, Ulwe, Dronagiri, the airport region, KSC New Town and NAINA. Filter by location, budget, size, category and status.",
+    "Search land in Panvel, Uran, Pen, Ulwe, Dronagiri, the airport region, KSC New Town and NAINA. Filter by location, size, category and status.",
   path: "/properties",
 });
 
@@ -30,7 +30,7 @@ export default function PropertiesPage() {
         crumbs={[{ name: "Land Opportunities", path: "/properties" }]}
         eyebrow="Explore land opportunities"
         title="Land opportunities across Mumbai 3.0 & Navi Mumbai"
-        lede="Search by location, budget, size and category. Every listing shows its classification, planning authority and the status of its documents."
+        lede="Search by location, size and category. Every listing shows its classification, planning authority and the status of its documents."
         image="/img/photos/navi-mumbai-nerul.jpg"
       />
       <section className="py-14 sm:py-20">

@@ -5,19 +5,10 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SlidersHorizontal, X } from "lucide-react";
 import type { Property } from "@/lib/types";
 import { toGuntha } from "@/lib/format";
-import { priceValue } from "@/content/properties";
 import { PropertyGrid } from "./PropertyGrid";
 
 type Opt = { value: string; label: string };
 
-const budgets: Opt[] = [
-  { value: "", label: "Any budget" },
-  { value: "0-5000000", label: "Up to ₹50 L" },
-  { value: "5000000-10000000", label: "₹50 L – ₹1 Cr" },
-  { value: "10000000-50000000", label: "₹1 Cr – ₹5 Cr" },
-  { value: "50000000-", label: "Above ₹5 Cr" },
-  { value: "request", label: "Price on request" },
-];
 const sizes: Opt[] = [
   { value: "", label: "Any size" },
   { value: "0-10", label: "Up to 10 guntha" },
@@ -43,8 +34,6 @@ const uses: Opt[] = [
 ];
 const sorts: Opt[] = [
   { value: "latest", label: "Latest listings" },
-  { value: "price-asc", label: "Price: low to high" },
-  { value: "price-desc", label: "Price: high to low" },
   { value: "area-desc", label: "Land area: largest" },
   { value: "area-asc", label: "Land area: smallest" },
   { value: "location", label: "Location (A–Z)" },
@@ -88,11 +77,6 @@ export function PropertyExplorer({
       if (f.use) {
         if (f.use === "other" ? !["other", "mixed", "industrial"].includes(p.landUse) : p.landUse !== f.use) return false;
       }
-      if (f.budget) {
-        const pv = priceValue(p);
-        if (f.budget === "request") { if (pv !== null) return false; }
-        else if (pv === null || !inRange(pv, f.budget)) return false;
-      }
       if (f.size && !inRange(toGuntha(p.totalArea), f.size)) return false;
       if (f.status) {
         if (f.status === "open") { if (!["available", "limited"].includes(p.status)) return false; }
@@ -100,11 +84,8 @@ export function PropertyExplorer({
       }
       return true;
     });
-    const pv = (p: Property, dir: 1 | -1) => priceValue(p) ?? (dir === 1 ? Infinity : -Infinity);
     r = [...r].sort((a, b) => {
       switch (f.sort) {
-        case "price-asc": return pv(a, 1) - pv(b, 1);
-        case "price-desc": return pv(b, -1) - pv(a, -1);
         case "area-desc": return toGuntha(b.totalArea) - toGuntha(a.totalArea);
         case "area-asc": return toGuntha(a.totalArea) - toGuntha(b.totalArea);
         case "location": return (locationNames[a.location] || "").localeCompare(locationNames[b.location] || "");
@@ -112,7 +93,7 @@ export function PropertyExplorer({
       }
     });
     return r;
-  }, [properties, f.loc, f.cat, f.use, f.budget, f.size, f.status, f.sort, locationNames]);
+  }, [properties, f.loc, f.cat, f.use, f.size, f.status, f.sort, locationNames]);
 
   const renderSelect = ({ k, label, opts, value }: { k: string; label: string; opts: Opt[]; value: string }) => (
     <label key={k} className="flex flex-col gap-1.5">
@@ -135,7 +116,6 @@ export function PropertyExplorer({
             {renderSelect({ k: "location", label: "Location", opts: locationOptions, value: f.loc })}
             {renderSelect({ k: "category", label: "Category", opts: categoryOptions, value: f.cat })}
             {renderSelect({ k: "use", label: "Land use", opts: uses, value: f.use })}
-            {renderSelect({ k: "budget", label: "Budget", opts: budgets, value: f.budget })}
             {renderSelect({ k: "size", label: "Land size", opts: sizes, value: f.size })}
             {renderSelect({ k: "status", label: "Availability", opts: availability, value: f.status })}
             {renderSelect({ k: "sort", label: "Sort by", opts: sorts, value: f.sort })}
@@ -145,7 +125,6 @@ export function PropertyExplorer({
           {renderSelect({ k: "location", label: "Location", opts: locationOptions, value: f.loc })}
           {renderSelect({ k: "category", label: "Category", opts: categoryOptions, value: f.cat })}
           {renderSelect({ k: "use", label: "Land use", opts: uses, value: f.use })}
-          {renderSelect({ k: "budget", label: "Budget", opts: budgets, value: f.budget })}
           {renderSelect({ k: "size", label: "Land size", opts: sizes, value: f.size })}
           {renderSelect({ k: "status", label: "Availability", opts: availability, value: f.status })}
           {renderSelect({ k: "sort", label: "Sort by", opts: sorts, value: f.sort })}

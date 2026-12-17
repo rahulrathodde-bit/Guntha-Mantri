@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Maximize2, ArrowUpRight } from "lucide-react";
 import type { Property } from "@/lib/types";
-import { formatArea, formatINR, num } from "@/lib/format";
+import { formatArea } from "@/lib/format";
 import { statusLabel, landUseLabel } from "@/content/properties";
 import { locationByKey } from "@/content/locations";
 import { DemoBadge } from "@/components/ui/DemoBadge";
@@ -16,19 +16,18 @@ const statusTone: Record<Property["status"], string> = {
   "coming-soon": "bg-navy-700 text-gold",
 };
 
-export function PriceLine({ p, large = false }: { p: Property; large?: boolean }) {
-  if (p.price.onRequest || (!p.price.total && !p.price.perGuntha))
-    return <p className={`font-display text-navy ${large ? "text-3xl" : "text-xl"}`}>Price on request</p>;
+/** Prices are not shown on the website (owner's decision, Dec 2026): visitors request them instead. */
+export function PriceCta({ p, large = false }: { p: Property; large?: boolean }) {
   return (
-    <div>
-      {p.isDemo && <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#7a2e1f]">Illustrative</p>}
-      {p.price.total && <p className={`font-display text-navy ${large ? "text-3xl" : "text-xl"}`}>{formatINR(p.price.total)}</p>}
-      <p className="text-xs text-muted">
-        {p.price.perGuntha ? `${formatINR(p.price.perGuntha)} / guntha` : ""}
-        {p.price.perGuntha && p.price.perSqft ? " · " : ""}
-        {p.price.perSqft ? `₹${num(p.price.perSqft)} / sq ft` : ""}
-      </p>
-    </div>
+    <EnquiryButton
+      variant={large ? "gold" : "outline-dark"}
+      className={large ? "w-full" : "min-h-10! px-3! text-[10.5px]!"}
+      formType="property"
+      propertyId={p.id}
+      propertyTitle={p.title}
+    >
+      Get price details
+    </EnquiryButton>
   );
 }
 
@@ -74,7 +73,7 @@ export function PropertyCard({ p, priority = false }: { p: Property; priority?: 
           </div>
         </dl>
         <div className="mt-5 flex flex-1 items-end justify-between gap-4">
-          <PriceLine p={p} />
+          <span className="relative z-10"><PriceCta p={p} /></span>
           <ArrowUpRight className="h-5 w-5 shrink-0 text-gold transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden />
         </div>
         <div className="relative z-10 mt-5 grid grid-cols-2 gap-2">

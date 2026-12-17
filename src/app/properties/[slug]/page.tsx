@@ -10,7 +10,7 @@ import { formatArea, areaEquivalents, formatDate } from "@/lib/format";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Gallery } from "@/components/property/Gallery";
-import { PriceLine } from "@/components/property/PropertyCard";
+import { PriceCta } from "@/components/property/PropertyCard";
 import { PropertyGrid } from "@/components/property/PropertyGrid";
 import { DemoBadge, DemoNotice } from "@/components/ui/DemoBadge";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
@@ -175,8 +175,10 @@ export default async function PropertyPage({ params }: PageProps<"/properties/[s
           <aside className="lg:col-span-4">
             <div className="sticky top-24 space-y-6">
               <div className="bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
-                <PriceLine p={p} large />
-                {p.price.note && <p className="mt-2 text-xs text-muted">{p.price.note}</p>}
+                <p className="label">Price</p>
+                <p className="mt-2 font-display text-2xl text-navy">Shared on request</p>
+                <p className="mt-2 text-sm text-muted">Ask us for the current price, documents and availability for this land.</p>
+                <div className="mt-5"><PriceCta p={p} large /></div>
                 <div className="mt-6 grid gap-2">
                   <EnquiryButton formType="site-visit" propertyId={p.id} propertyTitle={p.title}>Schedule Site Visit</EnquiryButton>
                   {wa && <ButtonLink href={wa} variant="outline-dark">WhatsApp about this land</ButtonLink>}
