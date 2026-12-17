@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
-import { site, tel, whatsappLink, PLACEHOLDER, roleCopy } from "@/content/site";
+import { site, tel, whatsappLink, whatsappDisplay, founderName, PLACEHOLDER, roleCopy } from "@/content/site";
 import { locations } from "@/content/locations";
 
 const quick = [
@@ -34,6 +34,9 @@ export function Footer() {
           <p className="mt-6 max-w-sm text-sm leading-relaxed">
             Guntha Mantri offers {roleCopy[site.role].short} across Mumbai 3.0 (KSC New Town region) and Navi Mumbai, with every
             opportunity presented alongside its documents.
+          </p>
+          <p className="mt-4 text-sm text-white/80">
+            Founder: <span className="text-gold">{founderName}</span>
           </p>
           <div className="mt-8 flex flex-wrap gap-2">
             {activeSocials.length ? (
@@ -70,7 +73,7 @@ export function Footer() {
           <h2 className="font-sans text-[11px] font-bold uppercase tracking-[0.24em] text-gold">Contact</h2>
           <ul className="mt-6 space-y-4 text-sm">
             <li className="flex gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />{site.contact.phone ? <a href={tel()} className="hover:text-gold">{site.contact.phone}</a> : <span>Phone: {PLACEHOLDER}</span>}</li>
-            <li className="flex gap-3"><MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />{wa ? <a href={wa} target="_blank" rel="noopener noreferrer" className="hover:text-gold">WhatsApp us</a> : <span>WhatsApp: {PLACEHOLDER}</span>}</li>
+            <li className="flex gap-3"><MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />{wa ? <a href={wa} target="_blank" rel="noopener noreferrer" className="hover:text-gold">WhatsApp {whatsappDisplay()}</a> : <span>WhatsApp: {PLACEHOLDER}</span>}</li>
             <li className="flex gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />{site.contact.email ? <a href={`mailto:${site.contact.email}`} className="hover:text-gold">{site.contact.email}</a> : <span>Email: {PLACEHOLDER}</span>}</li>
             <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden /><span>{site.contact.address || `Office address: ${PLACEHOLDER}`}</span></li>
             <li className="flex gap-3"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden /><span>{site.contact.hours || `Business hours: ${PLACEHOLDER}`}</span></li>

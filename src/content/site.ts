@@ -29,7 +29,7 @@ export const site = {
 
   contact: {
     phone: env(process.env.NEXT_PUBLIC_PHONE), // e.g. +91 9XXXXXXXXX
-    whatsapp: env(process.env.NEXT_PUBLIC_WHATSAPP), // digits only incl. country code, e.g. 919XXXXXXXXX
+    whatsapp: env(process.env.NEXT_PUBLIC_WHATSAPP) || "919763094046", // digits only incl. country code; confirmed by the owner 17 Dec 2026
     email: env(process.env.NEXT_PUBLIC_EMAIL),
     address: env(process.env.NEXT_PUBLIC_ADDRESS),
     hours: env(process.env.NEXT_PUBLIC_BUSINESS_HOURS),
@@ -88,6 +88,18 @@ export const nav = [
 ] as { label: string; href: string; mobileOnly?: boolean }[];
 
 export const tel = () => (site.contact.phone ? `tel:${site.contact.phone.replace(/[^\d+]/g, "")}` : "");
+
+/** WhatsApp number formatted for display, e.g. "+91 97630 94046". */
+export function whatsappDisplay() {
+  const d = (site.contact.whatsapp || "").replace(/\D/g, "");
+  if (!d) return "";
+  const local = d.length > 10 ? d.slice(-10) : d;
+  const cc = d.length > 10 ? d.slice(0, d.length - 10) : "91";
+  return `+${cc} ${local.slice(0, 5)} ${local.slice(5)}`;
+}
+
+/** Founder named in the footer and About page. */
+export const founderName = "Dr. Shrikrishna Rathod";
 
 export function whatsappLink(message: string) {
   if (!site.contact.whatsapp) return "";

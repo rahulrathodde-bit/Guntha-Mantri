@@ -3,7 +3,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { EnquiryButton } from "@/components/forms/EnquiryButton";
 import { MapEmbed } from "@/components/ui/MapEmbed";
-import { site, tel, whatsappLink, PLACEHOLDER } from "@/content/site";
+import { site, tel, whatsappLink, whatsappDisplay, PLACEHOLDER } from "@/content/site";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -16,7 +16,7 @@ export default function ContactPage() {
   const wa = whatsappLink("Hello Guntha Mantri, I have an enquiry about land.");
   const rows = [
     { icon: Phone, label: "Phone", value: site.contact.phone, href: tel() },
-    { icon: MessageCircle, label: "WhatsApp", value: site.contact.whatsapp ? "Chat on WhatsApp" : "", href: wa },
+    { icon: MessageCircle, label: "WhatsApp", value: site.contact.whatsapp ? whatsappDisplay() : "", href: wa },
     { icon: Mail, label: "Email", value: site.contact.email, href: site.contact.email ? `mailto:${site.contact.email}` : "" },
     { icon: MapPin, label: "Office address", value: site.contact.address, href: "" },
     { icon: Clock, label: "Business hours", value: site.contact.hours, href: "" },
