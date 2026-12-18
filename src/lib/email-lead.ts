@@ -7,6 +7,8 @@ const labels: Record<string, string> = {
   callback: "Callback request",
   property: "Property enquiry",
   brochure: "Brochure request",
+  contact: "Contact page enquiry",
+  location: "Location enquiry",
 };
 
 /**
