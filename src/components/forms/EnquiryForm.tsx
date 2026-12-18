@@ -15,6 +15,7 @@ import {
 } from "@/lib/lead-schema";
 import { track, getUtm } from "@/lib/analytics";
 import { whatsappLink } from "@/content/site";
+import { emailLead } from "@/lib/email-lead";
 
 type Props = {
   formType?: FormType;
@@ -28,6 +29,20 @@ type Props = {
 };
 
 type Errors = Partial<Record<string, string>>;
+
+/** WhatsApp message pre-filled with the visitor's details, so the advisor sees the full requirement in the chat. */
+function waSummary(p: Record<string, unknown>) {
+  const line = (k: string, v: unknown) => (v ? `\n${k}: ${String(v)}` : "");
+  return (
+    "Hello Guntha Mantri, I just sent an enquiry on your website." +
+    line("Name", p.fullName) +
+    line("Mobile", p.mobile) +
+    line("Email", p.email) +
+    line("Requirement", p.message) +
+    line("Location", p.location) +
+    line("Property", p.propertyTitle ? `${p.propertyTitle} (${p.propertyId})` : "")
+  );
+}
 
 const titles: Record<FormType, string> = {
   enquiry: "Enquire now",
@@ -58,6 +73,7 @@ export function EnquiryForm({
   const [serverMsg, setServerMsg] = useState("");
   const [demoMode, setDemoMode] = useState(false);
   const [lastName, setLastName] = useState("");
+  const [waText, setWaText] = useState("");
 
   useEffect(() => {
     startedAt.current = Date.now();
@@ -140,14 +156,17 @@ export function EnquiryForm({
         body: JSON.stringify(payload),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fieldErrors?: Errors; mode?: string };
+      // Server validated it (spam checks passed): also email it to the owner's inbox.
+      const emailed = res.ok && data.ok ? await emailLead({ ...payload, mobile: `+91${String(payload.mobile || "").replace(/\D/g, "").slice(-10)}` }) : false;
       if (!res.ok || !data.ok) {
         if (data.fieldErrors) setErrors(data.fieldErrors);
         setServerMsg(data.error || "Something went wrong. Please try again, or reach us on WhatsApp.");
         setState("error");
         return;
       }
-      setDemoMode(data.mode === "unconfigured");
+      setDemoMode(data.mode === "unconfigured" && !emailed);
       setLastName(String(payload.fullName || "").split(" ")[0]);
+      setWaText(waSummary(payload));
       track("generate_lead", { form_type: formType, property_id: propertyId, source_page: pathname });
       setState("done");
       form.reset();
@@ -159,7 +178,8 @@ export function EnquiryForm({
 
   if (state === "done") {
     const wa = whatsappLink(
-      `Hello Guntha Mantri, I just submitted an enquiry${propertyTitle ? ` about "${propertyTitle}" (${propertyId})` : ""}. My name is ${lastName}.`,
+      waText ||
+        `Hello Guntha Mantri, I just submitted an enquiry${propertyTitle ? ` about "${propertyTitle}" (${propertyId})` : ""}. My name is ${lastName}.`,
     );
     return (
       <div role="status" aria-live="polite" className={`flex flex-col items-start gap-4 py-6 ${dark ? "text-warm" : "text-navy"}`}>

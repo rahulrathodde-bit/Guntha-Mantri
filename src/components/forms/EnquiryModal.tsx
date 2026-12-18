@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { X, MessageCircle } from "lucide-react";
+import { whatsappLink, whatsappDisplay } from "@/content/site";
 import { EnquiryForm } from "./EnquiryForm";
 import type { FormType } from "@/lib/lead-schema";
 
@@ -53,6 +54,16 @@ export function EnquiryModal() {
         <h2 id="gm-modal-title" className="mt-3 pr-10 font-display text-3xl">{detail.title || h}</h2>
         <p className="mt-2 mb-8 text-sm text-muted">{p}</p>
         <EnquiryForm key={key} formType={ft} propertyId={detail.propertyId} propertyTitle={detail.propertyTitle} onDone={close} />
+        {whatsappLink("x") && (
+          <a
+            href={whatsappLink("Hello Guntha Mantri, I'm looking for land. Please guide me.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 bg-[#25D366] px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+          >
+            <MessageCircle className="h-5 w-5" aria-hidden /> Prefer WhatsApp? Chat on {whatsappDisplay()}
+          </a>
+        )}
       </div>
     </dialog>
   );

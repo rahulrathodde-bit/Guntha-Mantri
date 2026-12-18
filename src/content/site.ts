@@ -30,7 +30,7 @@ export const site = {
   contact: {
     phone: env(process.env.NEXT_PUBLIC_PHONE), // e.g. +91 9XXXXXXXXX
     whatsapp: env(process.env.NEXT_PUBLIC_WHATSAPP) || "919763094046", // digits only incl. country code; confirmed by the owner 17 Dec 2026
-    email: env(process.env.NEXT_PUBLIC_EMAIL),
+    email: env(process.env.NEXT_PUBLIC_EMAIL) || "rathodkrishna759@gmail.com", // confirmed by the owner 18 Dec 2026
     address: env(process.env.NEXT_PUBLIC_ADDRESS),
     hours: env(process.env.NEXT_PUBLIC_BUSINESS_HOURS),
     mapQuery: env(process.env.NEXT_PUBLIC_MAP_QUERY), // address or "lat,lng" for the Google Map embed
@@ -106,5 +106,15 @@ export function whatsappLink(message: string) {
   const n = site.contact.whatsapp.replace(/\D/g, "");
   return `https://wa.me/${n}?text=${encodeURIComponent(message)}`;
 }
+
+/**
+ * Inbox that receives every website enquiry (via FormSubmit.co, no API key needed).
+ * The first enquiry triggers a one-time "Activate form" email to this address that must be confirmed.
+ * Set NEXT_PUBLIC_LEAD_EMAIL="off" to disable.
+ */
+export const leadEmail = (() => {
+  const v = env(process.env.NEXT_PUBLIC_LEAD_EMAIL);
+  return v === "off" ? "" : v || "rathodkrishna759@gmail.com";
+})();
 
 export const PLACEHOLDER = "To be confirmed";
